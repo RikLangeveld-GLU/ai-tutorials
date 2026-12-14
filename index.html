@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tutorials</title>
+<meta name="description" content="Korte, geteste AI-tutorials voor studenten en collega's van de creatieve mbo-vakscholen.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"
+        integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"
+        integrity="sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<style>
+  :root {
+    --blauw: #000AA3;
+    --blauw-licht: #2A35D6;
+    --navy: #12142E;
+    --grijs: #F7F7F7;
+    --lavendel: #EEF0FF;
+    --wit: #FFFFFF;
+
+    --bg: var(--grijs);
+    --vlak: var(--wit);
+    --tekst: var(--navy);
+    --tekst-zacht: #4A4D6B;
+    --kop: var(--blauw);
+    --rand: #E1E3F0;
+    --knop-bg: var(--lavendel);
+    --knop-tekst: var(--blauw);
+    --label-bg: var(--lavendel);
+    --label-tekst: var(--blauw);
+    --code-bg: #F0F1F8;
+    --schaduw: 0 2px 10px rgba(18, 20, 46, .06);
+    --max: 1240px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B0C1D;
+      --vlak: #16183A;
+      --tekst: #E8E9F5;
+      --tekst-zacht: #A9ACD0;
+      --kop: #AEB4FF;
+      --rand: #2A2D5A;
+      --knop-bg: #252A6E;
+      --knop-tekst: #E8E9FF;
+      --label-bg: #252A6E;
+      --label-tekst: #DCDFFF;
+      --code-bg: #0F1030;
+      --schaduw: 0 2px 10px rgba(0, 0, 0, .35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    margin: 0;
+    font-family: "Titillium Web", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.6;
+    background: var(--bg);
+    color: var(--tekst);
+  }
+  h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; margin: 0 0 .5em; }
+  a { color: var(--kop); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .band { padding: 64px 0; }
+  .band h2 { color: var(--kop); font-size: clamp(1.8rem, 3vw, 2.4rem); }
+  .intro { color: var(--tekst-zacht); max-width: 760px; margin: 0 0 32px; }
+  [hidden] { display: none !important; }
+
+  /* Knoppen */
+  .knop {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 2px solid transparent; border-radius: 999px;
+    padding: 10px 24px;
+    font: inherit; font-size: .9rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .04em;
+    text-decoration: none; cursor: pointer;
+    background: var(--knop-bg); color: var(--knop-tekst);
+    transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+  }
+  .knop:hover { transform: translateY(-1px); box-shadow: var(--schaduw); }
+  .knop:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid #FFB800; outline-offset: 2px;
+  }
+  .knop.wit { background: var(--wit); color: var(--blauw); }
+  .knop.rand { background: transparent; border-color: var(--wit); color: var(--wit); }
+  .knop.vol { background: var(--blauw); color: var(--wit); }
+  .knop.actief { background: var(--blauw); color: var(--wit); }
+  @media (prefers-color-scheme: dark) {
+    .knop.vol, .knop.actief { background: var(--blauw-licht); }
+  }
+
+  /* Header */
+  header.top {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--blauw); color: var(--wit);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .15);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .merk { color: var(--wit); text-decoration: none; font-weight: 700; font-size: 1.35rem; letter-spacing: .01em; }
+  header nav { display: flex; gap: 8px; }
+  header nav a {
+    color: var(--wit); text-decoration: none; font-weight: 600; text-transform: uppercase;
+    font-size: .85rem; letter-spacing: .05em; padding: 8px 14px; border-radius: 999px;
+  }
+  header nav a:hover { background: rgba(255, 255, 255, .14); }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #000AA3 0%, #0A16C4 45%, #2A35D6 100%);
+    color: var(--wit);
+    padding: 72px 0 80px;
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); font-weight: 700; margin-bottom: 20px; }
+  .hero p { font-size: 1.2rem; font-weight: 300; max-width: 560px; margin: 0 0 32px; opacity: .95; }
+  .hero .knoppen { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .trap { display: flex; flex-direction: column; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .trap li { display: flex; justify-content: flex-end; }
+  .trede {
+    width: var(--w); min-width: 0;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .22);
+    color: var(--wit); font: inherit; font-size: .9rem; text-align: left;
+    padding: 6px 12px; border-radius: 10px 10px 4px 4px; cursor: pointer;
+    transition: background .12s ease, transform .12s ease;
+  }
+  .trede:hover { background: rgba(255, 255, 255, .26); transform: translateX(-3px); }
+  .trede .nr {
+    flex: none; width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--wit); color: var(--blauw); font-weight: 700; font-size: .8rem;
+  }
+  .trede .naam { flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trede .aantal { flex: none; font-size: .8rem; opacity: .85; white-space: nowrap; }
+
+  /* Leerlijn */
+  .niveaus { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .niveau-kaart {
+    background: var(--vlak); border: 1px solid var(--rand); border-radius: 14px;
+    padding: 20px; text-align: left; font: inherit; color: var(--tekst); cursor: pointer;
+    box-shadow: var(--schaduw); display: flex; flex-direction: column; gap: 6px;
+    transition: transform .12s ease, border-color .12s ease;
+  }
+  .niveau-kaart:hover { transform: translateY(-3px); border-color: var(--kop); }
+  .niveau-kaart .nr {
+    width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--blauw); color: var(--wit); font-weight: 700;
+  }
+  .niveau-kaart h3 { color: var(--kop); font-size: 1.15rem; margin: 6px 0 0; }
+  .niveau-kaart p { margin: 0; font-size: .95rem; color: var(--tekst-zacht); line-height: 1.4; }
+  .niveau-kaart .aantal { margin-top: auto; padding-top: 8px; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--kop); }
+
+  .sporen { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .spoor { background: var(--blauw); color: var(--wit); border-radius: 14px; padding: 28px; }
+  .spoor h3 { font-size: 1.35rem; }
+  .spoor p { margin: 0; opacity: .92; }
+  .spoor ul { margin: 12px 0 0; padding-left: 20px; }
+
+  /* Tutorials */
+  .filters {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    background: var(--vlak); border: 1px solid var(--rand); border-radius: 14px;
+    padding: 16px; margin-bottom: 12px; box-shadow: var(--schaduw);
+  }
+  .filters input, .filters select {
+    font: inherit; font-size: 1rem; color: var(--tekst); background: var(--bg);
+    border: 1px solid var(--rand); border-radius: 999px; padding: 10px 18px;
+  }
+  .filters input { flex: 1 1 240px; min-width: 0; }
+  .filters select { flex: 0 1 auto; }
+  .groep { display: flex; flex-wrap: wrap; gap: 8px; }
+  .notitie { font-size: .9rem; color: var(--tekst-zacht); margin: 0 0 24px; }
+
+  .kaarten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .kaart {
+    background: var(--vlak); border: 1px solid var(--rand); border-radius: 14px;
+    padding: 22px; text-decoration: none; color: var(--tekst);
+    display: flex; flex-direction: column; gap: 10px; box-shadow: var(--schaduw);
+    transition: transform .12s ease, border-color .12s ease;
+  }
+  .kaart:hover { transform: translateY(-3px); border-color: var(--kop); }
+  .kaart h3 { color: var(--kop); font-size: 1.25rem; margin: 0; }
+  .kaart p { margin: 0; color: var(--tekst-zacht); font-size: .98rem; line-height: 1.45; }
+  .labels { display: flex; flex-wrap: wrap; gap: 6px; }
+  .label {
+    display: inline-block; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+    background: var(--label-bg); color: var(--label-tekst); border-radius: 999px; padding: 3px 10px;
+  }
+  .label.niv { background: var(--blauw); color: var(--wit); }
+  .label.vb { background: #FFF2C6; color: #5A4300; }
+  .label.ok { background: #D7F5E3; color: #0B5B30; }
+  .kaart .labels:last-child { margin-top: auto; }
+  .leeg { background: var(--vlak); border: 1px dashed var(--rand); border-radius: 14px; padding: 32px; text-align: center; color: var(--tekst-zacht); }
+
+  /* Tutorialweergave */
+  .t-kop { background: linear-gradient(135deg, #000AA3 0%, #2A35D6 100%); color: var(--wit); padding: 48px 0 40px; }
+  .t-kop a.terug { color: var(--wit); text-decoration: none; font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; opacity: .9; }
+  .t-kop a.terug:hover { opacity: 1; text-decoration: underline; }
+  .t-kop h1 { font-size: clamp(1.9rem, 4vw, 3rem); margin: 16px 0; }
+  .t-kop .samenvatting { font-size: 1.15rem; font-weight: 300; max-width: 820px; margin: 0 0 18px; }
+  .t-kop .label { background: rgba(255, 255, 255, .16); color: var(--wit); }
+  .t-kop .label.niv { background: var(--wit); color: var(--blauw); }
+  .t-kop .label.vb { background: #FFE58A; color: #3D2E00; }
+
+  .t-body { max-width: 860px; margin: -24px auto 0; padding: 0 24px 64px; position: relative; }
+  .artikel {
+    background: var(--vlak); border: 1px solid var(--rand); border-radius: 14px;
+    padding: 40px; box-shadow: var(--schaduw);
+  }
+  .artikel h2 { color: var(--kop); font-size: 1.6rem; margin-top: 1.6em; }
+  .artikel h2:first-child { margin-top: 0; }
+  .artikel h3 { color: var(--kop); font-size: 1.25rem; margin-top: 1.4em; }
+  .artikel img { max-width: 100%; height: auto; border-radius: 8px; }
+  .artikel code { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-size: .9em; }
+  .artikel pre { background: var(--code-bg); padding: 16px; border-radius: 10px; overflow-x: auto; }
+  .artikel pre code { background: none; padding: 0; }
+  .artikel blockquote {
+    margin: 1.2em 0; padding: 12px 20px; border-left: 4px solid var(--blauw);
+    background: var(--knop-bg); border-radius: 0 10px 10px 0;
+  }
+  .artikel blockquote p { margin: .3em 0; }
+  .artikel table { border-collapse: collapse; width: 100%; margin: 1em 0; display: block; overflow-x: auto; }
+  .artikel th, .artikel td { border: 1px solid var(--rand); padding: 8px 12px; text-align: left; }
+  .artikel th { background: var(--knop-bg); }
+  .acties { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 24px; }
+  .knop.gedaan { background: #0B7A3E; color: var(--wit); }
+
+  /* Footer */
+  footer { background: var(--navy); color: #D6D8EE; padding: 40px 0; }
+  footer .merk { display: block; margin-bottom: 8px; }
+  footer p { margin: 0; max-width: 720px; }
+
+  /* Responsief */
+  @media (max-width: 1080px) {
+    .niveaus { grid-template-columns: repeat(3, 1fr); }
+    .kaarten { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+    .hero .wrap > * { min-width: 0; }
+    .hero { padding: 48px 0 56px; }
+    .sporen { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 16px; }
+    .band { padding: 44px 0; }
+    .niveaus { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .niveau-kaart { padding: 14px; }
+    .kaarten { grid-template-columns: 1fr; }
+    header nav a { padding: 8px 10px; font-size: .78rem; }
+    .merk { font-size: 1.15rem; }
+    .artikel { padding: 24px 18px; }
+    .t-body { padding: 0 12px 48px; }
+    .trede .aantal { display: none; }
+    .filters select { flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="merk" href="#">AI Tutorials</a>
+    <nav aria-label="Hoofdmenu">
+      <a href="#leerlijn">Leerlijn</a>
+      <a href="#tutorials">Tutorials</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Van je eerste prompt tot je eigen AI-team</h1>
+        <p>Korte, geteste tutorials voor studenten en collega's van de creatieve mbo-vakscholen. Stap voor stap uitgelegd, getest en direct toe te passen.</p>
+        <div class="knoppen">
+          <a class="knop wit" href="#tutorials">Bekijk tutorials</a>
+          <a class="knop rand" href="#leerlijn">Waar sta jij?</a>
+        </div>
+      </div>
+      <ol class="trap" id="trap" aria-label="De tien niveaus, van 1 (onderaan) tot 10 (bovenaan)"></ol>
+    </div>
+  </section>
+
+  <section class="band" id="leerlijn">
+    <div class="wrap">
+      <h2>Leerlijn</h2>
+      <p class="intro">Tien niveaus, van je eerste gesprek met een chatbot tot een virtueel team van AI-medewerkers. Klik op een niveau om de tutorials van dat niveau te zien.</p>
+      <div class="niveaus" id="niveaus"></div>
+      <div class="sporen">
+        <div class="spoor">
+          <h3>Doorlopend: veilig en verantwoord</h3>
+          <p>Op elk niveau, niet pas aan het eind:</p>
+          <ul>
+            <li>Privacy en de AVG</li>
+            <li>Het AI-beleid van je school</li>
+            <li>Prompt injection herkennen</li>
+            <li>Output altijd zelf controleren</li>
+          </ul>
+        </div>
+        <div class="spoor">
+          <h3>Spoor: zelf bouwen</h3>
+          <p>Voor wie verder wil dan gebruiken:</p>
+          <ul>
+            <li>Werken met API's</li>
+            <li>Code laten schrijven en begrijpen</li>
+            <li>Iets online zetten</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="tutorials">
+    <div class="wrap">
+      <h2>Tutorials</h2>
+      <div class="filters" role="search">
+        <input id="zoek" type="search" placeholder="Zoek op titel, tool of onderwerp" aria-label="Zoek tutorials">
+        <select id="niveauKeuze" aria-label="Kies een niveau">
+          <option value="">Alle niveaus</option>
+        </select>
+        <div class="groep" role="group" aria-label="Doelgroep">
+          <button class="knop actief" data-doelgroep="iedereen" aria-pressed="true">Iedereen</button>
+          <button class="knop" data-doelgroep="studenten" aria-pressed="false">Studenten</button>
+          <button class="knop" data-doelgroep="collega's" aria-pressed="false">Collega's</button>
+        </div>
+      </div>
+      <p class="notitie">Tutorials met het label "Voorbeeld" zijn voorbeelden. Wat je als "gedaan" markeert, wordt per apparaat onthouden en later aan accounts gekoppeld.</p>
+      <div class="kaarten" id="kaarten" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<main id="tutorial" hidden>
+  <section class="t-kop">
+    <div class="wrap">
+      <a class="terug" href="#tutorials">&larr; Alle tutorials</a>
+      <h1 id="tTitel"></h1>
+      <p class="samenvatting" id="tSamenvatting"></p>
+      <div class="labels" id="tLabels"></div>
+    </div>
+  </section>
+  <div class="t-body">
+    <article class="artikel" id="tInhoud"></article>
+    <div class="acties">
+      <button class="knop" id="tGedaan" type="button">Markeer als gedaan</button>
+      <a class="knop vol" id="tVolgende" href="#">Volgende tutorial &rarr;</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="merk">AI Tutorials</span>
+    <p>Voor studenten en collega's van de creatieve mbo-vakscholen. Elke tutorial toont wanneer hij voor het laatst getest is.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var NIVEAUS = [
+    { nr: 1, naam: "Chat LLM", tekst: "Vragen stellen en goed prompten in de browser" },
+    { nr: 2, naam: "Projects", tekst: "Vaste werkplek met gedeelde bestanden en instructies" },
+    { nr: 3, naam: "CLI / Desktop", tekst: "AI die direct op je computer werkt" },
+    { nr: 4, naam: "Memory .md", tekst: "Bestanden waarmee de AI jouw regels onthoudt" },
+    { nr: 5, naam: "RAG", tekst: "AI die zoekt in je eigen kennisbank" },
+    { nr: 6, naam: "MCP", tekst: "AI gekoppeld aan je tools en software" },
+    { nr: 7, naam: "Agents / Skills", tekst: "Herbruikbare experts voor terugkerende taken" },
+    { nr: 8, naam: "Multi-agents", tekst: "Meerdere AI's die tegelijk werken" },
+    { nr: 9, naam: "Full agentic loop", tekst: "AI die zelf plant, uitvoert en controleert" },
+    { nr: 10, naam: "Virtueel team", tekst: "Virtuele medewerkers en managers" }
+  ];
+  var DOELGROEP_LABEL = { "iedereen": "Iedereen", "studenten": "Studenten", "collega's": "Collega's" };
+  var OPSLAG_SLEUTEL = "ai-tutorials-gedaan";
+
+  var tutorials = [];       // { slug, bestand, meta, body }
+  var filter = { zoek: "", niveau: "", doelgroep: "iedereen" };
+
+  // ---------- hulpfuncties ----------
+  function el(tag, attrs, kinderen) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === "class") n.className = attrs[k];
+      else if (k === "text") n.textContent = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    (kinderen || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+
+  function leesFrontmatter(tekst) {
+    tekst = tekst.replace(/^﻿/, "").replace(/\r\n?/g, "\n");
+    var m = tekst.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+    if (!m) return { meta: {}, body: tekst };
+    var meta = {};
+    m[1].split("\n").forEach(function (regel) {
+      var i = regel.indexOf(":");
+      if (i < 1) return;
+      var sleutel = regel.slice(0, i).trim().toLowerCase();
+      var waarde = regel.slice(i + 1).trim().replace(/^["']|["']$/g, "");
+      meta[sleutel] = waarde;
+    });
+    return { meta: meta, body: m[2] };
+  }
+
+  function normaliseer(meta) {
+    var niveau = parseInt(meta.niveau, 10);
+    if (!(niveau >= 1 && niveau <= 10)) niveau = 1;
+    var dg = (meta.doelgroep || "iedereen").toLowerCase().replace(/[’`]/g, "'");
+    if (dg === "collegas") dg = "collega's";
+    if (!DOELGROEP_LABEL[dg]) dg = "iedereen";
+    return {
+      titel: meta.titel || "Naamloze tutorial",
+      niveau: niveau,
+      doelgroep: dg,
+      duur: meta.duur || "",
+      tool: meta.tool || "",
+      getest: meta.getest || "",
+      samenvatting: meta.samenvatting || "",
+      voorbeeld: /^(ja|yes|true)$/i.test(meta.voorbeeld || "")
+    };
+  }
+
+  function leesGedaan() {
+    try {
+      var v = JSON.parse(localStorage.getItem(OPSLAG_SLEUTEL) || "[]");
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function zetGedaan(slug, aan) {
+    try {
+      var lijst = leesGedaan().filter(function (s) { return s !== slug; });
+      if (aan) lijst.push(slug);
+      localStorage.setItem(OPSLAG_SLEUTEL, JSON.stringify(lijst));
+      return true;
+    } catch (e) { return false; }
+  }
+  function isGedaan(slug) { return leesGedaan().indexOf(slug) !== -1; }
+
+  function labels(t, opties) {
+    var m = t.meta, box = el("div", { class: "labels" });
+    box.appendChild(el("span", { class: "label niv", text: "Niveau " + m.niveau }));
+    box.appendChild(el("span", { class: "label", text: DOELGROEP_LABEL[m.doelgroep] }));
+    if (m.duur) box.appendChild(el("span", { class: "label", text: m.duur }));
+    if (m.tool) box.appendChild(el("span", { class: "label", text: m.tool }));
+    if (m.getest) box.appendChild(el("span", { class: "label", text: "Getest " + m.getest }));
+    if (m.voorbeeld) box.appendChild(el("span", { class: "label vb", text: "Voorbeeld" }));
+    if (opties && opties.gedaan && isGedaan(t.slug)) box.appendChild(el("span", { class: "label ok", text: "Gedaan" }));
+    return box;
+  }
+
+  function aantalTekst(n) { return n === 1 ? "1 tutorial" : n + " tutorials"; }
+  function telPerNiveau(nr) { return tutorials.filter(function (t) { return t.meta.niveau === nr; }).length; }
+
+  // ---------- home ----------
+  function bouwTrap() {
+    var trap = document.getElementById("trap");
+    trap.innerHTML = "";
+    for (var i = NIVEAUS.length - 1; i >= 0; i--) {
+      var n = NIVEAUS[i];
+      var knop = el("button", { class: "trede", type: "button", "data-niveau": n.nr,
+        style: "--w:" + (46 + (10 - n.nr) * 6) + "%",
+        "aria-label": "Niveau " + n.nr + ": " + n.naam + ", " + aantalTekst(telPerNiveau(n.nr)) }, [
+        el("span", { class: "nr", text: String(n.nr) }),
+        el("span", { class: "naam", text: n.naam }),
+        el("span", { class: "aantal", text: aantalTekst(telPerNiveau(n.nr)) })
+      ]);
+      trap.appendChild(el("li", null, [knop]));
+    }
+  }
+
+  function bouwNiveaus() {
+    var box = document.getElementById("niveaus");
+    var keuze = document.getElementById("niveauKeuze");
+    box.innerHTML = "";
+    keuze.length = 1;
+    NIVEAUS.forEach(function (n) {
+      box.appendChild(el("button", { class: "niveau-kaart", type: "button", "data-niveau": n.nr }, [
+        el("span", { class: "nr", text: String(n.nr) }),
+        el("h3", { text: n.naam }),
+        el("p", { text: n.tekst }),
+        el("span", { class: "aantal", text: aantalTekst(telPerNiveau(n.nr)) })
+      ]));
+      keuze.appendChild(el("option", { value: n.nr, text: n.nr + " - " + n.naam }));
+    });
+  }
+
+  function gefilterd() {
+    var q = filter.zoek.trim().toLowerCase();
+    return tutorials.filter(function (t) {
+      var m = t.meta;
+      if (filter.niveau && m.niveau !== Number(filter.niveau)) return false;
+      if (filter.doelgroep !== "iedereen" && m.doelgroep !== filter.doelgroep && m.doelgroep !== "iedereen") return false;
+      if (q) {
+        var hooi = [m.titel, m.samenvatting, m.tool, m.duur, t.body].join(" ").toLowerCase();
+        if (hooi.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function toonKaarten() {
+    var box = document.getElementById("kaarten");
+    box.innerHTML = "";
+    var lijst = gefilterd();
+    if (!lijst.length) {
+      box.appendChild(el("div", { class: "leeg", text: tutorials.length
+        ? "Geen tutorials gevonden met deze filters. Probeer een ander niveau of een andere zoekterm."
+        : "Er staan nog geen tutorials online." }));
+      box.firstChild.style.gridColumn = "1 / -1";
+      return;
+    }
+    lijst.forEach(function (t) {
+      box.appendChild(el("a", { class: "kaart", href: "#t-" + t.slug }, [
+        el("h3", { text: t.meta.titel }),
+        t.meta.samenvatting ? el("p", { text: t.meta.samenvatting }) : null,
+        labels(t, { gedaan: true })
+      ]));
+    });
+  }
+
+  function kiesNiveau(nr) {
+    filter.niveau = String(nr);
+    document.getElementById("niveauKeuze").value = filter.niveau;
+    toonKaarten();
+    if (location.hash !== "#tutorials") location.hash = "tutorials";
+    else document.getElementById("tutorials").scrollIntoView();
+  }
+
+  // ---------- tutorialweergave ----------
+  function toonTutorial(slug) {
+    var t = tutorials.filter(function (x) { return x.slug === slug; })[0];
+    document.getElementById("home").hidden = true;
+    document.getElementById("tutorial").hidden = false;
+    var inhoud = document.getElementById("tInhoud");
+    var labelBox = document.getElementById("tLabels");
+    var gedaanKnop = document.getElementById("tGedaan");
+    var volgende = document.getElementById("tVolgende");
+
+    if (!t) {
+      document.getElementById("tTitel").textContent = "Tutorial niet gevonden";
+      document.getElementById("tSamenvatting").textContent = "";
+      labelBox.innerHTML = "";
+      inhoud.innerHTML = "";
+      inhoud.appendChild(el("p", { text: "Deze tutorial bestaat niet (meer). Ga terug naar het overzicht." }));
+      gedaanKnop.hidden = true; volgende.hidden = true;
+      document.title = "AI Tutorials";
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    document.title = t.meta.titel + " | AI Tutorials";
+    document.getElementById("tTitel").textContent = t.meta.titel;
+    document.getElementById("tSamenvatting").textContent = t.meta.samenvatting;
+    var nieuweLabels = labels(t);
+    nieuweLabels.id = "tLabels";
+    labelBox.replaceWith(nieuweLabels);
+
+    var html = window.marked ? marked.parse(t.body) : "<pre>" + t.body.replace(/[&<]/g, function (c) { return c === "&" ? "&amp;" : "&lt;"; }) + "</pre>";
+    inhoud.innerHTML = window.DOMPurify ? DOMPurify.sanitize(html) : "";
+    inhoud.querySelectorAll("a[href^='http']").forEach(function (a) { a.target = "_blank"; a.rel = "noopener"; });
+
+    function zetKnop() {
+      var g = isGedaan(t.slug);
+      gedaanKnop.textContent = g ? "✓ Gedaan" : "Markeer als gedaan";
+      gedaanKnop.classList.toggle("gedaan", g);
+      gedaanKnop.setAttribute("aria-pressed", g ? "true" : "false");
+    }
+    gedaanKnop.hidden = false;
+    gedaanKnop.onclick = function () {
+      if (!zetGedaan(t.slug, !isGedaan(t.slug))) {
+        gedaanKnop.textContent = "Opslaan lukt niet in deze browser";
+        return;
+      }
+      zetKnop();
+    };
+    zetKnop();
+
+    var i = tutorials.indexOf(t);
+    var volg = tutorials[i + 1];
+    volgende.hidden = false;
+    if (volg) {
+      volgende.href = "#t-" + volg.slug;
+      volgende.innerHTML = "";
+      volgende.appendChild(document.createTextNode("Volgende: " + volg.meta.titel + " →"));
+    } else {
+      volgende.href = "#tutorials";
+      volgende.textContent = "Terug naar alle tutorials";
+    }
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- routing ----------
+  function route() {
+    var h = decodeURIComponent(location.hash || "");
+    if (h.indexOf("#t-") === 0) {
+      toonTutorial(h.slice(3));
+      return;
+    }
+    document.title = "AI Tutorials";
+    var wasVerborgen = document.getElementById("home").hidden;
+    document.getElementById("tutorial").hidden = true;
+    document.getElementById("home").hidden = false;
+    if (wasVerborgen) toonKaarten(); // "gedaan"-labels bijwerken
+    var doel = h.length > 1 ? document.getElementById(h.slice(1)) : null;
+    if (doel) doel.scrollIntoView();
+    else if (wasVerborgen) window.scrollTo(0, 0);
+  }
+
+  // ---------- events ----------
+  document.getElementById("trap").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-niveau]"); if (b) kiesNiveau(b.getAttribute("data-niveau"));
+  });
+  document.getElementById("niveaus").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-niveau]"); if (b) kiesNiveau(b.getAttribute("data-niveau"));
+  });
+  document.getElementById("zoek").addEventListener("input", function (e) { filter.zoek = e.target.value; toonKaarten(); });
+  document.getElementById("niveauKeuze").addEventListener("change", function (e) { filter.niveau = e.target.value; toonKaarten(); });
+  document.querySelectorAll("[data-doelgroep]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      filter.doelgroep = b.getAttribute("data-doelgroep");
+      document.querySelectorAll("[data-doelgroep]").forEach(function (x) {
+        var aan = x === b;
+        x.classList.toggle("actief", aan);
+        x.setAttribute("aria-pressed", aan ? "true" : "false");
+      });
+      toonKaarten();
+    });
+  });
+  document.querySelector(".merk").addEventListener("click", function (e) {
+    if (!location.hash) { e.preventDefault(); window.scrollTo(0, 0); }
+  });
+  window.addEventListener("hashchange", route);
+
+  // ---------- laden ----------
+  function laad() {
+    return fetch("tutorials/lijst.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("lijst.json: " + r.status); return r.json(); })
+      .then(function (bestanden) {
+        bestanden = (Array.isArray(bestanden) ? bestanden : []).filter(function (b) {
+          return typeof b === "string" && /^[\w.-]+\.md$/.test(b) && b.charAt(0) !== "_";
+        });
+        return Promise.all(bestanden.map(function (b, volgorde) {
+          return fetch("tutorials/" + encodeURIComponent(b), { cache: "no-cache" })
+            .then(function (r) { if (!r.ok) throw new Error(b + ": " + r.status); return r.text(); })
+            .then(function (tekst) {
+              var fm = leesFrontmatter(tekst);
+              return { slug: b.replace(/\.md$/, ""), bestand: b, volgorde: volgorde, meta: normaliseer(fm.meta), body: fm.body };
+            })
+            .catch(function (err) { console.warn("Tutorial overgeslagen:", err); return null; });
+        }));
+      })
+      .then(function (lijst) {
+        tutorials = lijst.filter(Boolean).sort(function (a, b) {
+          return a.meta.niveau - b.meta.niveau || a.volgorde - b.volgorde;
+        });
+      })
+      .catch(function (err) {
+        console.error(err);
+        var box = document.getElementById("kaarten");
+        box.innerHTML = "";
+        box.appendChild(el("div", { class: "leeg", text: "De tutorials konden niet geladen worden. Open de site via een webserver (zie README), niet als los bestand." }));
+      });
+  }
+
+  bouwTrap();
+  bouwNiveaus();
+  laad().then(function () {
+    bouwTrap();
+    bouwNiveaus();
+    if (filter.niveau) document.getElementById("niveauKeuze").value = filter.niveau;
+    if (tutorials.length) toonKaarten();
+    else if (!document.querySelector("#kaarten .leeg")) toonKaarten();
+    route();
+  });
+})();
+</script>
+</body>
+</html>
