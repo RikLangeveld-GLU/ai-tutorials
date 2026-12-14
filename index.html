@@ -235,6 +235,17 @@
   .acties { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 24px; }
   .knop.gedaan { background: #0B7A3E; color: var(--wit); }
 
+  /* Over */
+  #over { padding-top: 0; }
+  .over {
+    background: var(--vlak); border: 1px solid var(--rand); border-radius: 14px;
+    padding: 40px; box-shadow: var(--schaduw); max-width: 860px;
+  }
+  .over p { margin: 0 0 1em; }
+  .over p:last-child { margin-bottom: 0; }
+  .over-noot { font-style: italic; color: var(--tekst-zacht); }
+  @media (max-width: 620px) { .over { padding: 24px 18px; } }
+
   /* Footer */
   footer { background: var(--navy); color: #D6D8EE; padding: 40px 0; }
   footer .merk { display: block; margin-bottom: 8px; }
@@ -244,6 +255,8 @@
   @media (max-width: 1080px) {
     .niveaus { grid-template-columns: repeat(3, 1fr); }
     .kaarten { grid-template-columns: repeat(2, 1fr); }
+    .trede .aantal .woord { display: none; }
+    .trede .aantal { background: rgba(255, 255, 255, .18); border-radius: 999px; padding: 0 8px; font-weight: 600; }
   }
   @media (max-width: 860px) {
     .hero .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -262,7 +275,6 @@
     .merk { font-size: 1.15rem; }
     .artikel { padding: 24px 18px; }
     .t-body { padding: 0 12px 48px; }
-    .trede .aantal { display: none; }
     .filters select { flex: 1 1 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -279,6 +291,7 @@
     <nav aria-label="Hoofdmenu">
       <a href="#leerlijn">Leerlijn</a>
       <a href="#tutorials">Tutorials</a>
+      <a href="#over">Over</a>
     </nav>
   </div>
 </header>
@@ -343,6 +356,16 @@
       </div>
       <p class="notitie">Tutorials met het label "Voorbeeld" zijn voorbeelden. Wat je als "gedaan" markeert, wordt per apparaat onthouden en later aan accounts gekoppeld.</p>
       <div class="kaarten" id="kaarten" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="band" id="over">
+    <div class="wrap">
+      <div class="over">
+        <h2>Over dit platform</h2>
+        <p class="over-noot">Het volgende is los en zonder ai gescheven.</p>
+        <p>Dit platform is gemaakt door Isabelle Kniestedt en Rik Langeveld van GLU, op dit platform staan verschillende tutorials die je helpen om beter met ai te werken. Ondanks dat we deze intro zonder ai hebben gescheven is er in de tutorials wel ai gebruikt. De tutorials zijn getest en gemaakt op basis van eigen experimenten. Omdat er op het gebied van ai snel dingen veranderen zal het platform af en toe veranderen met nieuwe vaardigheden en skills.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -477,11 +500,14 @@
     for (var i = NIVEAUS.length - 1; i >= 0; i--) {
       var n = NIVEAUS[i];
       var knop = el("button", { class: "trede", type: "button", "data-niveau": n.nr,
-        style: "--w:" + (46 + (10 - n.nr) * 6) + "%",
+        style: "--w:" + (55 + (10 - n.nr) * 5) + "%",
         "aria-label": "Niveau " + n.nr + ": " + n.naam + ", " + aantalTekst(telPerNiveau(n.nr)) }, [
         el("span", { class: "nr", text: String(n.nr) }),
         el("span", { class: "naam", text: n.naam }),
-        el("span", { class: "aantal", text: aantalTekst(telPerNiveau(n.nr)) })
+        el("span", { class: "aantal" }, [
+          document.createTextNode(String(telPerNiveau(n.nr))),
+          el("span", { class: "woord", text: telPerNiveau(n.nr) === 1 ? " tutorial" : " tutorials" })
+        ])
       ]);
       trap.appendChild(el("li", null, [knop]));
     }
